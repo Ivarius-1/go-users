@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+async function fetchUsers() {
+            try {
+                const response = await fetch('http://localhost:8080/users');
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const users = await response.json();
+                const tableBody = document.getElementById('usersBody');
+                tableBody.innerHTML = '';
+
+                users.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.FirstName}</td>
+                        <td>${user.LastName}</td>
+                        <td>${user.Age}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error fetching users:', error);
+                document.getElementById('usersBody').innerHTML = '<tr><td colspan="3">Failed to load users</td></tr>';
+            }
+        }
+        window.onload = fetchUsers;
+</script>
+<body>
+    <h1>second page</h1>
+
+    <table id="usersTable">
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Age</th>
+                </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+    </table>
+</body>
+</html>
